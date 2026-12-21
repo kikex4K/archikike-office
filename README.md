@@ -5,6 +5,14 @@ Corre en tu computador, usa tu propia cuenta de [Claude Code](https://claude.com
 
 > 🇬🇧 English version below.
 
+![Oficina en pixel art: una sala por área con el jefe y los agentes](docs/capturas/oficina-pixel.png)
+
+<details><summary>Ver la oficina en 3D</summary>
+
+![Oficina en 3D](docs/capturas/oficina-3d.png)
+
+</details>
+
 - 🏢 **Oficina visual**: pixel art (por defecto) o 3D. Cada área tiene su sala; ves quién trabaja, quién descansa y cuándo el jefe le lleva una tarea a alguien.
 - 👑 **Un jefe que reparte el trabajo**: le hablas como a una persona ("pídele a Valeria 3 copies para el lanzamiento") y él crea las tareas.
 - 📋 **Pipeline con aprobación**: Pendiente → En progreso → Preguntas → **Espera aprobación** → Completada. Nada se publica ni se envía sin tu "sí".
