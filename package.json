@@ -1,0 +1,13 @@
+{
+  "name": "archikike-office",
+  "version": "1.0.0",
+  "description": "Oficina 3D / pixel art local para tu equipo de agentes de IA con Claude Code: pipeline de tareas, aprobaciones y Telegram.",
+  "main": "server.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "three": "^0.186.1"
+  }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficina de Agentes</title>
+  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header id="barra">
+    <h1 id="titulo">Oficina</h1>
+    <nav id="vistas">
+      <button data-vista="oficina" class="activo">🏢 Oficina</button>
+      <button data-vista="pipeline">📋 Pipeline <span id="pendientes-aprobar" hidden></span></button>
+      <button id="estilo-oficina" type="button" title="Cambiar el estilo de la oficina (pixel art o 3D)"
+        onclick="try{const e=localStorage.getItem('estilo-oficina')==='3d'?'pixel':'3d';localStorage.setItem('estilo-oficina',e)}catch{};location.reload()">🎨 Estilo</button>
+    </nav>
+    <div id="gasto-total" title="Estimado a precio de la API de Anthropic. Con un plan Pro/Max no pagas por token.">
+      <span class="etiqueta">Gasto</span>
+      <strong id="total">—</strong>
+      <span class="nota">precio API</span>
+    </div>
+    <div id="periodos" role="tablist">
+      <button data-periodo="hoy" class="activo">Hoy</button>
+      <button data-periodo="7d">7 días</button>
+      <button data-periodo="30d">30 días</button>
+      <button data-periodo="todo">Todo</button>
+    </div>
+    <div id="gastos"></div>
+  </header>
+  <main id="vista-oficina">
+    <div id="plano">
+      <div id="escena3d" aria-label="Oficina 3D"></div>
+      <div class="ayuda-3d">Arrastra para moverte · rueda para acercar · <kbd>Q</kbd>/<kbd>E</kbd> para girar · clic en alguien para hablarle</div>
+    </div>
+    <aside id="panel">
+      <h2><span id="conexion"></span>Sesiones de Claude Code</h2>
+      <p id="resumen-sesiones">Cargando…</p>
+      <ul id="lista-sesiones"></ul>
+      <p class="creditos">Oficina 3D: <a href="https://github.com/ederland/Agentes_IA_3D" target="_blank" rel="noopener">Agentes IA 3D</a> de Ederland Studio (MIT)</p>
+    </aside>
+  </main>
+  <section id="vista-pipeline" hidden>
+    <div class="pipe-barra">
+      <button id="nueva-tarea" class="primario">➕ Nueva tarea</button>
+      <select id="filtro-agente" aria-label="Filtrar por agente"><option value="">Todo el equipo</option></select>
+      <label class="pipe-check"><input type="checkbox" id="ver-auto"> Mostrar rondas automáticas</label>
+      <span id="pipe-resumen"></span>
+    </div>
+    <div id="tablero"></div>
+  </section>
+
+  <dialog id="dlg-tarea">
+    <form method="dialog" class="dlg-cerrar"><button aria-label="Cerrar">✕</button></form>
+    <div id="dlg-cuerpo"></div>
+  </dialog>
+
+  <div id="tip" hidden></div>
+  <div id="avisos" aria-live="polite"></div>
+
+  <section id="chat" hidden aria-label="Chat con agente">
+    <header class="chat-cabecera">
+      <div id="chat-avatar" class="avatar"></div>
+      <div class="chat-quien">
+        <strong id="chat-nombre"></strong>
+        <span id="chat-rol"></span>
+      </div>
+      <button id="chat-nuevo" title="Empezar una conversación nueva">Nueva</button>
+      <button id="chat-cerrar" title="Cerrar" aria-label="Cerrar">✕</button>
+    </header>
+    <nav id="chat-pestanas">
+      <button data-vista="chat" class="activo">💬 Chat</button>
+      <button data-vista="equipo">👥 Equipo</button>
+    </nav>
+    <div id="vista-chat">
+      <div id="chat-carpeta"></div>
+      <div id="chat-mensajes"></div>
+      <label id="chat-aprobar" hidden><input type="checkbox" id="chat-aprobar-check"> ✉️ Autorizar envío de correos en este mensaje</label>
+      <form id="chat-form">
+        <textarea id="chat-texto" rows="2" placeholder="Escribe un mensaje… (Enter para enviar, Shift+Enter para salto de línea)"></textarea>
+        <button id="chat-enviar" type="submit">Enviar</button>
+      </form>
+    </div>
+    <div id="vista-equipo" hidden>
+      <h3>Contratar agente</h3>
+      <form id="contratar">
+        <input name="nombre" placeholder="Nombre" required maxlength="40">
+        <select name="rolId" aria-label="Rol del catálogo"></select>
+        <input name="rol" placeholder="Rol en sus palabras (opcional si eliges uno)" maxlength="60">
+        <select name="area" aria-label="Área"></select>
+        <button type="submit">➕ Contratar</button>
+      </form>
+      <p id="equipo-aviso"></p>
+      <h3>Equipo actual</h3>
+      <p class="ayuda">Cambia nombre, rol, área o rol del catálogo y pulsa Guardar. ✕ despide al agente.</p>
+      <div id="equipo-lista"></div>
+      <h3>Áreas</h3>
+      <form id="nueva-area">
+        <input name="icono" placeholder="🎧" maxlength="4" aria-label="Icono">
+        <input name="nombre" placeholder="Nueva área (ej. Soporte)" required maxlength="30">
+        <button type="submit">➕ Crear área</button>
+      </form>
+      <div id="areas-lista"></div>
+      <h3>🔐 Solicitudes de permisos</h3>
+      <p class="ayuda">El jefe pide permisos para el equipo; solo se aplican si los apruebas aquí o respondiendo "sí" en Telegram.</p>
+      <div id="permisos-lista"><p class="ayuda">Cargando…</p></div>
+      <h3>📱 Telegram</h3>
+      <div id="telegram-panel">
+        <p id="tg-estado" class="ayuda">Cargando…</p>
+        <ol class="ayuda tg-pasos">
+          <li>En Telegram, abre <strong>@BotFather</strong>, escribe <code>/newbot</code> y sigue los pasos. Te dará un <em>token</em>.</li>
+          <li>Pega el token aquí (solo queda guardado en tu computador):</li>
+        </ol>
+        <form id="tg-form"><input id="tg-token" type="password" autocomplete="off" placeholder="123456789:ABC…" aria-label="Token del bot"><button>Conectar</button></form>
+        <p class="ayuda">3. Escríbele cualquier cosa a tu bot y pulsa <strong>Vincular</strong> cuando aparezca tu nombre.</p>
+        <div class="tg-acciones"><button id="tg-vincular" hidden>Vincular</button><button id="tg-quitar" class="despedir-txt" hidden>Desconectar</button></div>
+      </div>
+    </div>
+  </section>
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+  </script>
+  <script>window.oficinaLista = new Promise(r => { window.__resolverOficina = r })</script>
+  <script type="module">
+    // Estilo de la oficina: pixel art (por defecto) o 3D. Se cambia con el botón 🎮/🧊 de la barra.
+    let estilo = 'pixel'
+    try { estilo = localStorage.getItem('estilo-oficina') || 'pixel' } catch {}
+    await import(estilo === '3d' ? '/oficina3d.js' : '/oficina-pixel.js')
+  </script>
+  <script src="/app.js"></script>
+  <script src="/pipeline.js"></script>
+</body>
+</html>
