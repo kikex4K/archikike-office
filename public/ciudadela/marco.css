@@ -1,0 +1,31 @@
+/* Marco de la oficina (barra, chat, Pipeline) cuando el estilo es La Ciudadela */
+#estilo-oficina { background: none; border: 0; color: #8b91a1; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 6px; cursor: pointer; }
+#estilo-oficina option { color: #111; background: #fff; }
+body.ciudadela { background: #07050d; color: #f3f0fa; font-family: Rajdhani, "Segoe UI", sans-serif; font-size: 16px; }
+.ciudadela #barra { background: #100c1c; border-color: #2a2148; padding: 8px 18px; }
+.ciudadela #barra h1 { font: 800 22px/1.1 Cinzel, Georgia, serif; letter-spacing: 0; }
+.ciudadela #vistas, .ciudadela #periodos { background: #07050d; border-radius: 0; }
+.ciudadela #vistas button, .ciudadela #periodos button, .ciudadela #estilo-oficina { font-size: 15px; color: #b0a9c4; border-radius: 0; }
+.ciudadela #vistas button.activo, .ciudadela #periodos button.activo { background: #e4e6f0; color: #130d24; }
+.ciudadela #gasto-total { border-color: #2a2148; } .ciudadela #gasto-total strong { font: 500 18px Orbitron, monospace; }
+.ciudadela #gasto-total .etiqueta, .ciudadela #gasto-total .nota { color: #b0a9c4; font-size: 13px; text-transform: none; letter-spacing: 0; }
+.ciudadela .gasto { background: #1a1430; border-color: #2a2148; border-radius: 0; font-size: 14px; }
+.ciudadela #vista-oficina { padding: 0; overflow: hidden; min-height: 0; align-items: stretch; }
+.ciudadela #plano { height: 100%; } .ciudadela #escena3d { height: 100%; min-height: 0; border-radius: 0; background: #07050d; cursor: auto; }
+.ciudadela #panel, .ciudadela .ayuda-3d { display: none; }
+.ciudadela #chat, .ciudadela #dlg-tarea { background: #100c1c; border-color: #4a3b7c; border-radius: 0; }
+.ciudadela .chat-cabecera, .ciudadela #chat-carpeta, .ciudadela #chat-form, .ciudadela #chat-pestanas { border-color: #2a2148; }
+.ciudadela #chat-carpeta, .ciudadela .chat-quien span { color: #b0a9c4; font-size: 13px; }
+.ciudadela .msj { font-size: 16px; } .ciudadela .msj-agente, .ciudadela .msj-sistema { background: #1f1838; } .ciudadela .msj-tu { background: #5b2fa8; }
+.ciudadela #chat-texto { background: #080510; border-color: #4a3b7c; font-size: 16px; } .ciudadela #chat-texto:focus { border-color: #c3a6ff; }
+.ciudadela #chat-enviar, .ciudadela button.primario { background: #e4e6f0; border-color: #e4e6f0; color: #130d24; font-weight: 700; }
+.ciudadela #chat-enviar:hover:not(:disabled) { background: #fff; }
+.ciudadela .columna { background: #100c1c; border-color: #2a2148; border-radius: 0; } .ciudadela .columna h3 { font: 600 16px Cinzel, serif; }
+.ciudadela .tarjeta { background: #1a1430; border-color: #2a2148; border-radius: 0; font-size: 14px; } .ciudadela .tarjeta strong { font-size: 15px; }
+.ciudadela .tarjeta .pie, .ciudadela #pipe-resumen { color: #b0a9c4; font-size: 13px; }
+.ciudadela #dlg-cuerpo h2 { font: 800 22px/1.2 Cinzel, serif; } .ciudadela #dlg-cuerpo .texto { background: #080510; border-color: #2a2148; border-radius: 0; font-size: 16px; }
+.ciudadela #tip { background: #100c1c; border-color: #6b4bd0; border-radius: 0; font-size: 14px; }
+.ciudadela #avisos { bottom: 78px; } .ciudadela .aviso { background: #1a1430; border-color: #c3a6ff; color: #f3f0fa; border-radius: 0; font-size: 15px; } .ciudadela .aviso strong { color: #e4e6f0; font-size: 16px; } .ciudadela .aviso small { color: #b0a9c4; font-size: 13px; }
+.ciudadela :focus-visible { outline: 2px solid #e4e6f0; outline-offset: 1px; }
+@media (max-width: 899px) { .ciudadela #gastos { display: none; } .ciudadela #barra { gap: 8px; padding: 8px 12px; } .ciudadela #barra h1 { font-size: 18px; } .ciudadela #plano { width: 100%; } }
+.ciudadela #gastos { flex: 1 1 360px; scrollbar-width: none; } .ciudadela .gasto .barrita { background: #07050d; }

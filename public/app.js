@@ -546,6 +546,7 @@ async function actualizarGastos() {
   let g;
   try { g = await api('/api/gastos?periodo=' + periodo); } catch { return; }
   $('total').textContent = dinero(g.total);
+  if (g.periodo === 'hoy') oficina.setGastos?.(g.total);
   const filas = todos().map(a => ({ a, v: g.porAgente[a.id] || { usd: 0, tokens: 0, mensajes: 0 } }));
   filas.sort((x, y) => y.v.usd - x.v.usd);
   if (g.sinAgente.usd > 0) filas.push({ a: { id: null, nombre: 'Sin agente', rol: 'Sesiones fuera de las carpetas de tus agentes' }, v: g.sinAgente });

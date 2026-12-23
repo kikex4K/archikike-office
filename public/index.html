@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oficina de Agentes</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/ciudadela/marco.css">
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -13,8 +14,9 @@
     <nav id="vistas">
       <button data-vista="oficina" class="activo">🏢 Oficina</button>
       <button data-vista="pipeline">📋 Pipeline <span id="pendientes-aprobar" hidden></span></button>
-      <button id="estilo-oficina" type="button" title="Cambiar el estilo de la oficina (pixel art o 3D)"
-        onclick="try{const e=localStorage.getItem('estilo-oficina')==='3d'?'pixel':'3d';localStorage.setItem('estilo-oficina',e)}catch{};location.reload()">🎨 Estilo</button>
+      <select id="estilo-oficina" aria-label="Estilo de la oficina" onchange="try{localStorage.setItem('estilo-oficina',this.value)}catch{};location.reload()">
+        <option value="ciudadela">La Ciudadela</option><option value="pixel">Pixel art</option><option value="3d">Oficina 3D</option>
+      </select>
     </nav>
     <div id="gasto-total" title="Estimado a precio de la API de Anthropic. Con un plan Pro/Max no pagas por token.">
       <span class="etiqueta">Gasto</span>
@@ -123,10 +125,18 @@
   </script>
   <script>window.oficinaLista = new Promise(r => { window.__resolverOficina = r })</script>
   <script type="module">
-    // Estilo de la oficina: pixel art (por defecto) o 3D. Se cambia con el botón 🎮/🧊 de la barra.
-    let estilo = 'pixel'
-    try { estilo = localStorage.getItem('estilo-oficina') || 'pixel' } catch {}
-    await import(estilo === '3d' ? '/oficina3d.js' : '/oficina-pixel.js')
+    // Estilo de la oficina: La Ciudadela (por defecto), pixel art o 3D. Se elige en la barra.
+    let estilo = 'ciudadela'
+    try {
+      // La Ciudadela se estrena una vez, aunque antes hubieras elegido otro estilo
+      if (!localStorage.getItem('ciudadela-estrenada')) { localStorage.setItem('ciudadela-estrenada', '1'); localStorage.setItem('estilo-oficina', 'ciudadela') }
+      estilo = localStorage.getItem('estilo-oficina') || 'ciudadela'
+    } catch {}
+    const ARCHIVOS = { ciudadela: '/ciudadela/ciudadela.js', pixel: '/oficina-pixel.js', '3d': '/oficina3d.js' }
+    if (!ARCHIVOS[estilo]) estilo = 'ciudadela'
+    try { await import(ARCHIVOS[estilo]) }
+    catch (e) { console.error(e); if (estilo === 'pixel') throw e; estilo = 'pixel'; await import(ARCHIVOS.pixel) }
+    document.getElementById('estilo-oficina').value = estilo
   </script>
   <script src="/app.js"></script>
   <script src="/pipeline.js"></script>

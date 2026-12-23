@@ -29,6 +29,7 @@ async function cargarTareas() {
   $('pendientes-aprobar').hidden = !porAprobar;
   $('pendientes-aprobar').textContent = porAprobar;
   if (!$('vista-pipeline').hidden) pintarTablero();
+  oficina?.setTareas?.(TAREAS, EN_MARCHA);
 }
 setInterval(cargarTareas, 4000);
 window.oficinaLista.then(() => setTimeout(cargarTareas, 800));

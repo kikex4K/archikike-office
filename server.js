@@ -12,6 +12,7 @@ const roles = require('./roles');
 const tg = require('./telegram');
 const { limpiar, recortar } = require('./texto-telegram');
 const permisos = require('./permisos');
+const ciudadela = require('./ciudadela');
 
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, 'public');
@@ -72,6 +73,15 @@ const servidor = http.createServer(async (req, res) => {
     if (url.pathname === '/api/gastos') {
       const config = leerConfig();
       return enviarJSON(res, gastos(conCarpetas(config).map(a => ({ id: a.id, carpeta: a.carpeta })), url.searchParams.get('periodo') || 'hoy'));
+    }
+
+    // La Ciudadela: estilo por departamento y tope diario (solo visual)
+    if (url.pathname === '/api/ciudadela') {
+      try {
+        if (req.method === 'GET') return enviarJSON(res, ciudadela.leer());
+        if (req.method === 'PUT') return enviarJSON(res, ciudadela.guardar(await leerCuerpo(req)));
+      } catch (e) { return enviarJSON(res, { error: e.message }, 400); }
+      return enviarJSON(res, { error: 'Método no permitido' }, 405);
     }
 
     // Resumen del equipo para el jefe (incluye estado en vivo)
