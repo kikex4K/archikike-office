@@ -104,7 +104,7 @@ Jefe → Equipo → Telegram: crea un bot con **@BotFather**, pega el token, esc
 - Arte pixel (salas y personajes): [BeeKeeper](https://github.com/ranucho/beekeeper) (MIT, © 2026 Ran Aviv).
 - 3D con [Three.js](https://threejs.org) (MIT).
 
-Hecho por **Archikike Technology** 🇨🇴. Licencia [MIT](LICENSE).
+Hecho por [**Archikike Technology**](https://www.archikike.com) 🇨🇴. Licencia [MIT](LICENSE).
 
 ---
 
